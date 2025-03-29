@@ -1,3 +1,8 @@
 <resources>
-    <string name="app_name">Kiwi Movie</string>
+    <string name="app_name" translatable="false">Kiwi Movie</string>
+    <string name="now_playing">En ce moment</string>
+    <string name="upcoming">À venir</string>
+    <string name="popular">Populaire</string>
+    <string name="search_movie">Rechercher un film</string>
+    <string name="kiwi_movie">Kiwi Movie</string>
 </resources>

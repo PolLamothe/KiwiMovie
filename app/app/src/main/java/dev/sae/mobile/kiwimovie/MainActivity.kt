@@ -7,9 +7,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class MainActivity : AppCompatActivity() {
-    lateinit var btn_search: Button
+    private lateinit var btnSearch: FloatingActionButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,9 +22,9 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        btn_search = findViewById(R.id.btn_search)
+        btnSearch = findViewById(R.id.btn_search)
 
-        btn_search.setOnClickListener {
+        btnSearch.setOnClickListener {
             val i = Intent(this, SearchActivity::class.java)
             startActivity(i)
         }
