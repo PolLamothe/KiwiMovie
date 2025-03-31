@@ -1,0 +1,68 @@
+package dev.sae.mobile.kiwimovie
+
+import io.ktor.client.*
+import io.ktor.client.call.body
+import io.ktor.client.engine.okhttp.*
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.get
+import io.ktor.http.HttpHeaders
+import io.ktor.http.headers
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.*
+import kotlinx.serialization.json.Json
+
+class MovieDAO {
+
+    private val apiHeaders = headers {
+        append(HttpHeaders.Accept, "application/json")
+        //append(HttpHeaders.Authorization, "Bearer KEY")
+    }
+
+    private val commonParameters = "api_key=${BuildConfig.API_KEY}&language=fr-FR&adult=false"
+
+    fun findNowPlaying(): Deferred<ApiResponse> {
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/movie/now_playing?${commonParameters}&page=1") {
+                apiHeaders
+            }.body<ApiResponse>()
+        }
+    }
+
+    fun findUpcoming(): Deferred<String> {
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/movie/upcoming?${commonParameters}&page=1") {
+                apiHeaders
+            }.body()
+        }
+    }
+
+    fun findNowPopular(): Deferred<String> {
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/movie/popular?${commonParameters}&page=1") {
+                apiHeaders
+            }.body()
+        }
+    }
+
+    companion object {
+        val client = HttpClient(OkHttp) {
+            engine {
+                config {
+                    followRedirects(true)
+                    retryOnConnectionFailure(true)
+                }
+            }
+            install(HttpTimeout) {
+                requestTimeoutMillis = 15000L
+                connectTimeoutMillis = 15000L
+                socketTimeoutMillis = 15000L
+            }
+            install(ContentNegotiation) {
+                json( Json {
+                    prettyPrint = true
+                })
+            }
+        }
+    }
+}
