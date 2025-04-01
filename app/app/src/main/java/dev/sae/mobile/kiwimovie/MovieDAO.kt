@@ -33,7 +33,7 @@ class MovieDAO {
         }
     }
 
-    fun findUpcoming(): Deferred<String> {
+    fun findUpcoming(): Deferred<ApiResponse> {
         return CoroutineScope(Dispatchers.IO).async {
             client.get("https://api.themoviedb.org/3/movie/upcoming?${commonParameters}&page=1") {
                 apiHeaders
@@ -41,7 +41,7 @@ class MovieDAO {
         }
     }
 
-    fun findNowPopular(): Deferred<String> {
+    fun findPopular(): Deferred<ApiResponse> {
         return CoroutineScope(Dispatchers.IO).async {
             client.get("https://api.themoviedb.org/3/movie/popular?${commonParameters}&page=1") {
                 apiHeaders

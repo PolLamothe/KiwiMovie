@@ -46,7 +46,6 @@ class MainActivity : AppCompatActivity() {
         btnSearch = findViewById(R.id.btn_search)
         tabs = findViewById(R.id.main_tabs)
         viewPager = findViewById(R.id.main_view_pager)
-        val tvTest = findViewById<TextView>(R.id.main_tv_test)
 
         // Associate viewPager with tabs
         viewPager.isUserInputEnabled = false
@@ -57,21 +56,21 @@ class MainActivity : AppCompatActivity() {
         }.attach()
 
         // Start fetch for tabs
-        lifecycleScope.launch {
-            try {
-                val res = withContext(Dispatchers.IO) { dao.findNowPlaying().await() }
-                // TODO : Mettre dans le bon onglet
-                val title = findViewById<TextView>(R.id.lm_tv)
-                title.text = res.results[0].title
-                val img = findViewById<ImageView>(R.id.lm_iv)
-                img.load("https://image.tmdb.org/t/p/w1280${res.results[0].poster_path}") {
-                    crossfade(true)
-                    transformations(RoundedCornersTransformation(15f))
-                }
-            } catch (e: Exception) {
-                Toast.makeText(this@MainActivity, "Erreur : ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
+//        lifecycleScope.launch {
+//            try {
+//                val res = withContext(Dispatchers.IO) { dao.findNowPlaying().await() }
+//                // TODO : Mettre dans le bon onglet
+//                val title = findViewById<TextView>(R.id.lm_tv)
+//                title.text = res.results[0].title
+//                val img = findViewById<ImageView>(R.id.lm_iv)
+//                img.load("https://image.tmdb.org/t/p/w1280${res.results[0].poster_path}") {
+//                    crossfade(true)
+//                    transformations(RoundedCornersTransformation(15f))
+//                }
+//            } catch (e: Exception) {
+//                Toast.makeText(this@MainActivity, "Erreur : ${e.message}", Toast.LENGTH_SHORT).show()
+//            }
+//        }
 
         // Listener
         btnSearch.setOnClickListener {

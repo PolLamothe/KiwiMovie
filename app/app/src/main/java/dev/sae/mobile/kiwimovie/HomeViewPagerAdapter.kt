@@ -6,17 +6,13 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 
 class HomeViewPagerAdapter(fragmentActivity: FragmentActivity): FragmentStateAdapter(fragmentActivity) {
 
-    private val fragments = listOf(
-        LightMovieFragment("1 : En ce moment"),
-        LightMovieFragment("2 : À venir"),
-        LightMovieFragment("3 : Populaire")
-    )
+    private val categories = listOf("now_playing", "upcoming", "popular")  // Catégories API
 
     val titres = listOf("En ce moment", "À venir", "Populaire")
 
-    override fun getItemCount(): Int = fragments.size
+    override fun getItemCount(): Int = categories.size
 
     override fun createFragment(position: Int): Fragment {
-        return fragments[position]
+        return HomeRecyclerFragment(categories[position])
     }
 }
