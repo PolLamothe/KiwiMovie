@@ -45,6 +45,14 @@ class MovieDAO {
         }
     }
 
+    fun findAllGenre() : Deferred<Genre>{
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/genre/movie/list?${commonParameters}") {
+                apiHeaders
+            }.body()
+        }
+    }
+
     companion object {
         val client = HttpClient(OkHttp) {
             engine {

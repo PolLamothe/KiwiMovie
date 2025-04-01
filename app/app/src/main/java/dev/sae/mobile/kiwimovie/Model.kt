@@ -34,3 +34,14 @@ data class ApiResponse(
     val total_pages: Int,
     val total_results: Int
 )
+
+@Serializable
+data class Genre(
+    val genres: List<GenreX>
+)
+
+@Serializable
+data class GenreX(
+    val id: Int,
+    val name: String
+)
