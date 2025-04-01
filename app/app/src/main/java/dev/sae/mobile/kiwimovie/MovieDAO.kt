@@ -53,6 +53,22 @@ class MovieDAO {
         }
     }
 
+    fun searchMovie(titre : String, annee : Int) : Deferred<Movies>{
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/discover/movie?${commonParameters}&page=1&sort_by=popularity.desc&query=${titre}&year=${annee}") {
+                apiHeaders
+            }.body()
+        }
+    }
+
+    fun searchPerson(nom : String) : Deferred<Persons>{
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/search/person?${commonParameters}&query=${nom}") {
+                apiHeaders
+            }.body()
+        }
+    }
+
     companion object {
         val client = HttpClient(OkHttp) {
             engine {
