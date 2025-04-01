@@ -1,10 +1,15 @@
 package dev.sae.mobile.kiwimovie
 
+import android.util.Log
 import io.ktor.client.*
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.plugins.observer.ResponseObserver
 import io.ktor.client.request.get
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headers
@@ -16,7 +21,6 @@ class MovieDAO {
 
     private val apiHeaders = headers {
         append(HttpHeaders.Accept, "application/json")
-        //append(HttpHeaders.Authorization, "Bearer KEY")
     }
 
     private val commonParameters = "api_key=${BuildConfig.API_KEY}&language=fr-FR&adult=false"
@@ -54,6 +58,7 @@ class MovieDAO {
     }
 
     companion object {
+        const val IMAGE_PATH = "https://image.tmdb.org/t/p/w1280"
         val client = HttpClient(OkHttp) {
             engine {
                 config {
@@ -70,6 +75,19 @@ class MovieDAO {
                 json( Json {
                     prettyPrint = true
                 })
+            }
+            install(Logging) { /* debug mode */
+                logger = object : Logger {
+                    override fun log(message: String) {
+                        Log.v("Logger Ktor =>", message)
+                    }
+                }
+                level = LogLevel.ALL
+            }
+            install(ResponseObserver) { /* debug mode */
+                onResponse { response ->
+                    Log.d("HTTP status:", "${response.status.value}")
+                }
             }
         }
     }
