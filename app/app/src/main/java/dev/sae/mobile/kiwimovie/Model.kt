@@ -1,8 +1,11 @@
 package dev.sae.mobile.kiwimovie
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Parcelize
 data class Movie(
     val adult: Boolean,
     val backdrop_path: String,
@@ -18,7 +21,11 @@ data class Movie(
     val video: Boolean,
     val vote_average: Double,
     val vote_count: Int
-)
+) : Parcelable{
+    override fun toString(): String {
+        return title
+    }
+}
 
 @Serializable
 data class Dates(
@@ -47,12 +54,13 @@ data class GenreX(
 )
 
 @Serializable
+@Parcelize
 data class Movies(
     val page: Int,
     val results: List<Movie>,
     val total_pages: Int,
     val total_results: Int
-)
+) : Parcelable
 
 @Serializable
 data class Persons(

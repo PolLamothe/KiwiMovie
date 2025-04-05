@@ -1,5 +1,6 @@
 package dev.sae.mobile.kiwimovie
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -7,7 +8,6 @@ import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -24,6 +24,7 @@ class SearchActivity: AppCompatActivity() {
     private lateinit var searchButton : Button
     private lateinit var titleField : EditText
     private lateinit var realisateurField : AutoCompleteTextView
+    private lateinit var anneeField : EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,10 +35,12 @@ class SearchActivity: AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
         genreField = findViewById(R.id.autoCompleteTextView)
         searchButton = findViewById(R.id.search_button)
         titleField = findViewById(R.id.editTextText2)
         realisateurField = findViewById(R.id.realisateur)
+        anneeField = findViewById(R.id.editTextDate2)
 
         lifecycleScope.launch {
             try {
@@ -74,10 +77,13 @@ class SearchActivity: AppCompatActivity() {
 
         searchButton.setOnClickListener{
             lifecycleScope.launch {
-                try{
-                    Toast.makeText(this@SearchActivity, genreField.text.toString(), Toast.LENGTH_SHORT).show()
-                }catch(e : Exception){
-                    Toast.makeText(this@SearchActivity, "Erreur : ${e.message}", Toast.LENGTH_SHORT).show()
+                try {
+                    val movies = dao.searchMovie(titleField.text.toString(),anneeField.text.toString().toInt()).await()
+                    val intent = Intent(this@SearchActivity,ResultsActivity::class.java)
+                    intent.putExtra("movies",movies)
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    println("Erreur : ${e.message}")
                 }
             }
         }
