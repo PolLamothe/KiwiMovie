@@ -25,6 +25,8 @@ class SearchActivity: AppCompatActivity() {
     private lateinit var titleField : EditText
     private lateinit var realisateurField : AutoCompleteTextView
     private lateinit var anneeField : EditText
+    private lateinit var genres : Genre
+    private var realisateurs : List<Person>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,9 +46,8 @@ class SearchActivity: AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                val genres = withContext(Dispatchers.IO) { dao.findAllGenre().await() }
-                val genresName = genres.genres.map{it -> it.name}
-                val genresAdapter = ArrayAdapter(this@SearchActivity,android.R.layout.simple_dropdown_item_1line,genresName)
+                genres = withContext(Dispatchers.IO) { dao.findAllGenre().await() }
+                val genresAdapter = ArrayAdapter(this@SearchActivity,android.R.layout.simple_dropdown_item_1line,genres.genres)
                 genreField.setAdapter(genresAdapter)
             } catch (e: Exception) {
                 Toast.makeText(this@SearchActivity, "Erreur : ${e.message}", Toast.LENGTH_SHORT).show()
@@ -60,8 +61,9 @@ class SearchActivity: AppCompatActivity() {
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
                 lifecycleScope.launch {
                     try {
-                        val persons = withContext(Dispatchers.IO) { dao.searchPerson(realisateurField.text.toString()).await()}
-                        val personsName = persons.results.map{it -> it.name}
+                        realisateurs = withContext(Dispatchers.IO) { (dao.searchPerson(realisateurField.text.toString()).await())
+                            .results.filter { it -> it.known_for_department == "Directing" }}
+                        val personsName = realisateurs!!.map{it -> it.name}
                         val personsAdapter = ArrayAdapter(this@SearchActivity,android.R.layout.simple_dropdown_item_1line,personsName)
                         realisateurField.setAdapter(personsAdapter)
                     } catch (e: Exception) {
@@ -78,7 +80,10 @@ class SearchActivity: AppCompatActivity() {
         searchButton.setOnClickListener{
             lifecycleScope.launch {
                 try {
-                    val movies = dao.searchMovie(titleField.text.toString(),anneeField.text.toString().toInt()).await()
+                    val annee = if (anneeField.text.toString().isBlank()) null else anneeField.text.toString().toInt()
+                    val movies = dao.searchMovie(titleField.text.toString(),annee,
+                        genres.genres.find{ it -> it.name == genreField.text.toString()}?.id
+                    ,realisateurs?.find { it ->  it.name == realisateurField.text.toString()}?.id).await()
                     val intent = Intent(this@SearchActivity,ResultsActivity::class.java)
                     intent.putExtra("movies",movies)
                     startActivity(intent)

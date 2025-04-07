@@ -21,6 +21,7 @@
         android:id="@+id/resultListView"
         android:layout_width="406dp"
         android:layout_height="632dp"
-        tools:layout_editor_absoluteX="2dp"
-        tools:layout_editor_absoluteY="101dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/resultTitle"
+        tools:layout_editor_absoluteX="2dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>

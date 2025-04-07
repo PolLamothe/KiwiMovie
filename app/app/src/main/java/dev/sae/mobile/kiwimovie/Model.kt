@@ -23,7 +23,7 @@ data class Movie(
     val vote_count: Int
 ) : Parcelable{
     override fun toString(): String {
-        return title
+        return "${title} (${release_date.split("-")[0]})"
     }
 }
 
@@ -51,7 +51,11 @@ data class Genre(
 data class GenreX(
     val id: Int,
     val name: String
-)
+){
+    override fun toString(): String {
+        return name
+    }
+}
 
 @Serializable
 @Parcelize

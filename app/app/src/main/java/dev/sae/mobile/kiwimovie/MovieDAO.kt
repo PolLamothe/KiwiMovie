@@ -13,6 +13,7 @@ import io.ktor.client.plugins.observer.ResponseObserver
 import io.ktor.client.request.get
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headers
+import io.ktor.http.parseRangesSpecifier
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.Json
@@ -57,9 +58,19 @@ class MovieDAO {
         }
     }
 
-    fun searchMovie(titre : String, annee : Int) : Deferred<Movies>{
+    fun searchMovie(titre : String, annee : Int?,genres : Int?,crew : Int?) : Deferred<Movies>{
         return CoroutineScope(Dispatchers.IO).async {
-            client.get("https://api.themoviedb.org/3/discover/movie?${commonParameters}&page=1&sort_by=popularity.desc&query=${titre}&year=${annee}") {
+            var params = "query=${titre}"
+            if(annee != null){
+                params += "&primary_release_year=${annee}"
+            }
+            if(genres != null){
+                params += "&with_genres=${genres}"
+            }
+            if(crew != null){
+                params += "&with_crew=${crew}"
+            }
+            client.get("https://api.themoviedb.org/3/discover/movie?${commonParameters}&page=1&sort_by=popularity.desc&${params}") {
                 apiHeaders
             }.body()
         }
