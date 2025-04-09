@@ -58,6 +58,14 @@ class MovieDAO private constructor() {
         }
     }
 
+    fun findMovie(id: Int) : Deferred<MovieDetail> {
+        return CoroutineScope(Dispatchers.IO).async {
+            client.get("https://api.themoviedb.org/3/movie/${id}?${commonParameters}") {
+                apiHeaders
+            }.body()
+        }
+    }
+
     fun searchMovie(titre : String, annee : Int?,genres : Int?,crew : Int?) : Deferred<Movies> {
         return CoroutineScope(Dispatchers.IO).async {
             var params = "query=${titre}"

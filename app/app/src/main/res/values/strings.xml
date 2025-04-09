@@ -14,4 +14,6 @@
     <string name="genre">Genre</string>
     <string name="back">Retour</string>
     <string name="search_result">Résultats de la recherche</string>
+    <string name="time">Durée</string>
+    <string name="budget">Budget</string>
 </resources>

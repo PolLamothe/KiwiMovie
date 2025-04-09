@@ -1,5 +1,6 @@
 package dev.sae.mobile.kiwimovie
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.ImageButton
@@ -28,9 +29,17 @@ class ResultsActivity : AppCompatActivity() {
         listView = findViewById(R.id.resultListView)
         backBtn = findViewById(R.id.r_back)
 
-        val adapter = ArrayAdapter(this,android.R.layout.simple_dropdown_item_1line,(intent.getParcelableExtra<Movies>("movies")!!.results))
+        val movieList = intent.getParcelableExtra<Movies>("movies")!!.results
+
+        val adapter = ArrayAdapter(this,android.R.layout.simple_dropdown_item_1line,movieList)
         listView.adapter = adapter
 
+        listView.setOnItemClickListener { parent, view, position, id ->
+            val intent = Intent(this, MovieActivity::class.java).apply {
+                putExtra(MovieActivity.MOVIE_ID, movieList[position].id)
+            }
+            startActivity(intent)
+        }
         backBtn.setOnClickListener {
             finish()
         }

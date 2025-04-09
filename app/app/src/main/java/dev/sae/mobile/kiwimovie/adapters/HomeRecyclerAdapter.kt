@@ -12,11 +12,21 @@ import dev.sae.mobile.kiwimovie.data.Movie
 import dev.sae.mobile.kiwimovie.data.MovieDAO
 import dev.sae.mobile.kiwimovie.R
 
-class HomeRecyclerAdapter(private val movies: List<Movie>) : RecyclerView.Adapter<HomeRecyclerAdapter.HomeRecyclerViewHolder>() {
+class HomeRecyclerAdapter(
+    private val movies: List<Movie>,
+    private val onItemClick: (Movie) -> Unit
+) : RecyclerView.Adapter<HomeRecyclerAdapter.HomeRecyclerViewHolder>() {
 
-    class HomeRecyclerViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    inner class HomeRecyclerViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val imageView: ImageView = view.findViewById(R.id.lm_iv)
         val textView: TextView = view.findViewById(R.id.lm_tv)
+
+        // Fonction pour configurer le click listener
+        fun bind(movie: Movie) {
+            itemView.setOnClickListener {
+                onItemClick(movie)
+            }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HomeRecyclerViewHolder {
@@ -26,11 +36,15 @@ class HomeRecyclerAdapter(private val movies: List<Movie>) : RecyclerView.Adapte
     }
 
     override fun onBindViewHolder(holder: HomeRecyclerViewHolder, position: Int) {
-        holder.imageView.load(MovieDAO.Companion.IMAGE_PATH+movies[position].poster_path) {
+        val movie = movies[position]
+
+        holder.imageView.load(MovieDAO.Companion.IMAGE_PATH+movie.poster_path) {
             crossfade(true)
             transformations(RoundedCornersTransformation(15f))
         }
         holder.textView.text = movies[position].title
+
+        holder.bind(movie)
     }
 
     override fun getItemCount() = movies.size
