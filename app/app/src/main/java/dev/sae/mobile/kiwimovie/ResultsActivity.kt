@@ -1,16 +1,16 @@
 package dev.sae.mobile.kiwimovie
 
 import android.os.Bundle
-import android.os.PersistableBundle
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import dev.sae.mobile.kiwimovie.data.MovieDAO
+import dev.sae.mobile.kiwimovie.data.Movies
 
 class ResultsActivity : AppCompatActivity() {
-    val dao = MovieDAO()
     private lateinit var listView : ListView
 
     override fun onCreate(savedInstanceState: Bundle?) {

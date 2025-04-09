@@ -14,12 +14,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import dev.sae.mobile.kiwimovie.data.Genre
+import dev.sae.mobile.kiwimovie.data.MovieDAO
+import dev.sae.mobile.kiwimovie.data.Person
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class SearchActivity: AppCompatActivity() {
-    val dao = MovieDAO()
+    val dao = MovieDAO.instance
     private lateinit var genreField : AutoCompleteTextView
     private lateinit var searchButton : Button
     private lateinit var titleField : EditText

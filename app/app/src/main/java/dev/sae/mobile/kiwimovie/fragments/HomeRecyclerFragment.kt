@@ -1,20 +1,22 @@
-package dev.sae.mobile.kiwimovie
+package dev.sae.mobile.kiwimovie.fragments
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.lifecycle.lifecycleScope
+import dev.sae.mobile.kiwimovie.data.MovieDAO
+import dev.sae.mobile.kiwimovie.R
+import dev.sae.mobile.kiwimovie.adapters.HomeRecyclerAdapter
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.Dispatchers
 
-class HomeRecyclerFragment(private val cat: String) : Fragment() {
-
-    private val dao = MovieDAO()
+class HomeRecyclerFragment(private val cat: String, private val dao: MovieDAO) : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -22,9 +24,10 @@ class HomeRecyclerFragment(private val cat: String) : Fragment() {
         val view = inflater.inflate(R.layout.fragment_home_carousel, container, false)
         val recyclerView = view.findViewById<RecyclerView>(R.id.hc_rv)
 
-        recyclerView.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        recyclerView.layoutManager =
+            LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val res = if (cat == "now_playing") {
                     withContext(Dispatchers.IO) { dao.findNowPlaying().await() }
@@ -33,9 +36,12 @@ class HomeRecyclerFragment(private val cat: String) : Fragment() {
                 } else {
                     withContext(Dispatchers.IO) { dao.findPopular().await() }
                 }
-                recyclerView.adapter = HomeRecyclerAdapter(res.results)
+
+                if (isAdded) {
+                    recyclerView.adapter = HomeRecyclerAdapter(res.results)
+                }
             } catch (e: Exception) {
-                println(e)
+                Log.e("HomeRecyclerFragment", "Error loading data", e)
             }
         }
 

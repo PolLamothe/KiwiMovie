@@ -23,10 +23,10 @@ De plus, votre application pourra démontrer l'usage d'*aspects* du développeme
 
 - tri des résultats ;
 - basculement portait/paysage ;
-- gestion des locales (EN, FR) ; 
-- utilisation de `Fragments` ;
+- gestion des locales (EN, FR) ; ✅
+- utilisation de `Fragments` ; ✅
 - géolocalisation + cartes ;
-- persistance des données ;
+- persistance des données ; ✅
 - etc.
 
 </details>

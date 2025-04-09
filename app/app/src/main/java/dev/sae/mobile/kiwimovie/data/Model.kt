@@ -1,4 +1,4 @@
-package dev.sae.mobile.kiwimovie
+package dev.sae.mobile.kiwimovie.data
 
 import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
@@ -35,7 +35,7 @@ data class Dates(
 
 @Serializable
 data class ApiResponse(
-    val dates: Dates,
+    val dates: Dates? = null,
     val page: Int,
     val results: List<Movie>,
     val total_pages: Int,

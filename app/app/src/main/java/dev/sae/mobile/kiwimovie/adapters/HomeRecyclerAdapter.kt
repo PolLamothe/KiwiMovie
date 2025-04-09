@@ -1,4 +1,4 @@
-package dev.sae.mobile.kiwimovie
+package dev.sae.mobile.kiwimovie.adapters
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +8,9 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.transform.RoundedCornersTransformation
+import dev.sae.mobile.kiwimovie.data.Movie
+import dev.sae.mobile.kiwimovie.data.MovieDAO
+import dev.sae.mobile.kiwimovie.R
 
 class HomeRecyclerAdapter(private val movies: List<Movie>) : RecyclerView.Adapter<HomeRecyclerAdapter.HomeRecyclerViewHolder>() {
 
@@ -23,7 +26,7 @@ class HomeRecyclerAdapter(private val movies: List<Movie>) : RecyclerView.Adapte
     }
 
     override fun onBindViewHolder(holder: HomeRecyclerViewHolder, position: Int) {
-        holder.imageView.load(MovieDAO.IMAGE_PATH+movies[position].poster_path) {
+        holder.imageView.load(MovieDAO.Companion.IMAGE_PATH+movies[position].poster_path) {
             crossfade(true)
             transformations(RoundedCornersTransformation(15f))
         }

@@ -1,4 +1,4 @@
-package dev.sae.mobile.kiwimovie
+package dev.sae.mobile.kiwimovie.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import dev.sae.mobile.kiwimovie.R
 
 class LightMovieFragment(private val num: String): Fragment() {
 

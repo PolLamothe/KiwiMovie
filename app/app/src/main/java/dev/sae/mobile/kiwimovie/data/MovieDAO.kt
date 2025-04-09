@@ -1,6 +1,7 @@
-package dev.sae.mobile.kiwimovie
+package dev.sae.mobile.kiwimovie.data
 
 import android.util.Log
+import dev.sae.mobile.kiwimovie.BuildConfig
 import io.ktor.client.*
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.*
@@ -13,12 +14,11 @@ import io.ktor.client.plugins.observer.ResponseObserver
 import io.ktor.client.request.get
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headers
-import io.ktor.http.parseRangesSpecifier
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.Json
 
-class MovieDAO {
+class MovieDAO private constructor() {
 
     private val apiHeaders = headers {
         append(HttpHeaders.Accept, "application/json")
@@ -50,7 +50,7 @@ class MovieDAO {
         }
     }
 
-    fun findAllGenre() : Deferred<Genre>{
+    fun findAllGenre() : Deferred<Genre> {
         return CoroutineScope(Dispatchers.IO).async {
             client.get("https://api.themoviedb.org/3/genre/movie/list?${commonParameters}") {
                 apiHeaders
@@ -58,7 +58,7 @@ class MovieDAO {
         }
     }
 
-    fun searchMovie(titre : String, annee : Int?,genres : Int?,crew : Int?) : Deferred<Movies>{
+    fun searchMovie(titre : String, annee : Int?,genres : Int?,crew : Int?) : Deferred<Movies> {
         return CoroutineScope(Dispatchers.IO).async {
             var params = "query=${titre}"
             if(annee != null){
@@ -76,7 +76,7 @@ class MovieDAO {
         }
     }
 
-    fun searchPerson(nom : String) : Deferred<Persons>{
+    fun searchPerson(nom : String) : Deferred<Persons> {
         return CoroutineScope(Dispatchers.IO).async {
             client.get("https://api.themoviedb.org/3/search/person?${commonParameters}&query=${nom}") {
                 apiHeaders
@@ -85,6 +85,9 @@ class MovieDAO {
     }
 
     companion object {
+        // Singleton
+        val instance by lazy { MovieDAO() }
+
         const val IMAGE_PATH = "https://image.tmdb.org/t/p/w1280"
         val client = HttpClient(OkHttp) {
             engine {
