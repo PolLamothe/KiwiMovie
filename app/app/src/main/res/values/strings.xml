@@ -7,4 +7,11 @@
     <string name="kiwi_movie">Kiwi Movie</string>
     <string name="loading">Chargement</string>
     <string name="movie_poster_placeholder">Affiche du film</string>
+    <string name="search_title">Rechercher un film</string>
+    <string name="title">Titre</string>
+    <string name="date">Date</string>
+    <string name="real">Réalisateur</string>
+    <string name="genre">Genre</string>
+    <string name="back">Retour</string>
+    <string name="search_result">Résultats de la recherche</string>
 </resources>

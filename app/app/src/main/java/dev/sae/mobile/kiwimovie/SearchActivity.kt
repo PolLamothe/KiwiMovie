@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -29,6 +30,7 @@ class SearchActivity: AppCompatActivity() {
     private lateinit var realisateurField : AutoCompleteTextView
     private lateinit var anneeField : EditText
     private lateinit var genres : Genre
+    private lateinit var backBtn : ImageButton
     private var realisateurs : List<Person>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +48,7 @@ class SearchActivity: AppCompatActivity() {
         titleField = findViewById(R.id.editTextText2)
         realisateurField = findViewById(R.id.realisateur)
         anneeField = findViewById(R.id.editTextDate2)
+        backBtn = findViewById(R.id.s_back)
 
         lifecycleScope.launch {
             try {
@@ -94,6 +97,10 @@ class SearchActivity: AppCompatActivity() {
                     println("Erreur : ${e.message}")
                 }
             }
+        }
+
+        backBtn.setOnClickListener {
+            finish()
         }
     }
 }
