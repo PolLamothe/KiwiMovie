@@ -1,5 +1,8 @@
 package dev.sae.mobile.kiwimovie
 
+import android.content.Context
+import android.content.SharedPreferences
+import android.media.Image
 import android.os.Bundle
 import android.util.Log
 import android.widget.ArrayAdapter
@@ -19,6 +22,8 @@ import dev.sae.mobile.kiwimovie.data.MovieDetail
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 class MovieActivity : AppCompatActivity() {
     private val dao = MovieDAO.instance
@@ -30,6 +35,9 @@ class MovieActivity : AppCompatActivity() {
     private lateinit var date: TextView
     private lateinit var runtime: TextView
     private lateinit var budget: TextView
+    private lateinit var favoriteButton : ImageButton
+    private lateinit var favoritePreferences : SharedPreferences
+    private var favoriteState : Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,6 +49,9 @@ class MovieActivity : AppCompatActivity() {
             insets
         }
 
+        favoritePreferences = getSharedPreferences("favoris", Context.MODE_PRIVATE)
+        favoriteState = favoritePreferences.getString("favoris","[]")?.let { Json.decodeFromString<Set<Int>>(it) }!!.contains(intent.getIntExtra(MOVIE_ID, 0))
+
         backBtn = findViewById(R.id.m_back)
         title = findViewById(R.id.m_title)
         poster = findViewById(R.id.m_iv)
@@ -48,6 +59,9 @@ class MovieActivity : AppCompatActivity() {
         date = findViewById(R.id.m_date)
         runtime = findViewById(R.id.m_runtime)
         budget = findViewById(R.id.m_budget)
+        favoriteButton = findViewById(R.id.favoriteButton)
+
+        updateFavoriteButton()
 
         // Get the selected movie
         lifecycleScope.launch {
@@ -68,8 +82,30 @@ class MovieActivity : AppCompatActivity() {
             }
         }
 
+
+
+        favoriteButton.setOnClickListener{
+            var favorites =  favoritePreferences.getString("favoris","[]")?.let { Json.decodeFromString<MutableSet<Int>>(it) }!!
+            if(!favoriteState){
+                favorites.add(intent.getIntExtra(MOVIE_ID, 0))
+            }else{
+                favorites.remove(intent.getIntExtra(MOVIE_ID, 0))
+            }
+            favoritePreferences.edit().putString("favoris",Json.encodeToString(favorites)).apply()
+            favoriteState = !favoriteState
+            updateFavoriteButton()
+        }
+
         backBtn.setOnClickListener {
             finish()
+        }
+    }
+
+    fun updateFavoriteButton(){
+        if(favoriteState){
+            favoriteButton.setImageResource(R.drawable.heart_full)
+        }else{
+            favoriteButton.setImageResource(R.drawable.heart)
         }
     }
 
