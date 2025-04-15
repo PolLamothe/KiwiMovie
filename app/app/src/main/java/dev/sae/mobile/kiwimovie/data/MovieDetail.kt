@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class MovieDetail(
     val adult: Boolean,
-    val backdrop_path: String,
+    val backdrop_path: String?,
     val belongs_to_collection: BelongsToCollection? = null,
     val budget: Int,
     val genres: List<GenreX>,
@@ -17,7 +17,7 @@ data class MovieDetail(
     val original_title: String,
     val overview: String,
     val popularity: Double,
-    val poster_path: String,
+    val poster_path: String?,
     val production_companies: List<ProductionCompany>,
     val production_countries: List<ProductionCountry>,
     val release_date: String,

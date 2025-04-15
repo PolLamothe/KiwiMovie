@@ -67,20 +67,32 @@ class MovieDAO private constructor() {
     }
 
     fun searchMovie(titre : String, annee : Int?,genres : Int?,crew : Int?) : Deferred<Movies> {
-        return CoroutineScope(Dispatchers.IO).async {
-            var params = "query=${titre}"
-            if(annee != null){
-                params += "&primary_release_year=${annee}"
+        if( genres == null && crew == null){
+            return CoroutineScope(Dispatchers.IO).async {
+                var params = "query=${titre}"
+                if(annee != null){
+                    params += "&year=${annee}"
+                }
+                client.get("https://api.themoviedb.org/3/search/movie?${commonParameters}&page=1&${params}") {
+                    apiHeaders
+                }.body()
             }
-            if(genres != null){
-                params += "&with_genres=${genres}"
+        }else{
+            return CoroutineScope(Dispatchers.IO).async {
+                var params = "query=${titre}"
+                if(annee != null){
+                    params += "&primary_release_year=${annee}"
+                }
+                if(genres != null){
+                    params += "&with_genres=${genres}"
+                }
+                if(crew != null){
+                    params += "&with_crew=${crew}"
+                }
+                client.get("https://api.themoviedb.org/3/discover/movie?${commonParameters}&page=1&sort_by=popularity.desc&${params}") {
+                    apiHeaders
+                }.body()
             }
-            if(crew != null){
-                params += "&with_crew=${crew}"
-            }
-            client.get("https://api.themoviedb.org/3/discover/movie?${commonParameters}&page=1&sort_by=popularity.desc&${params}") {
-                apiHeaders
-            }.body()
         }
     }
 
