@@ -1,17 +1,25 @@
 package dev.sae.mobile.kiwimovie
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.ListView
 import android.widget.Spinner
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import coil.load
+import coil.transform.RoundedCornersTransformation
+import dev.sae.mobile.kiwimovie.data.Movie
 import dev.sae.mobile.kiwimovie.data.MovieDAO
 import dev.sae.mobile.kiwimovie.data.Movies
 
@@ -20,7 +28,7 @@ class ResultsActivity : AppCompatActivity() {
     private lateinit var backBtn: ImageButton
     private lateinit var sortSpinner : Spinner
 
-    private val sortOption = listOf<String> ("Année decroissant","Année croissant","Popularité")
+    private val sortOption = listOf<String> ("Popularité","Année decroissant","Année croissant")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,7 +52,7 @@ class ResultsActivity : AppCompatActivity() {
         var movieList = intent.getParcelableExtra<Movies>("movies")!!.results
 
 
-        val adapter = ArrayAdapter(this,android.R.layout.simple_dropdown_item_1line,movieList)
+        val adapter = MovieAdapter(this, movieList)
         listView.adapter = adapter
 
         sortSpinner.setOnItemSelectedListener(object : AdapterView.OnItemSelectedListener {
@@ -61,7 +69,7 @@ class ResultsActivity : AppCompatActivity() {
                     adapter.addAll(movieList)
                     adapter.notifyDataSetChanged()
                 }else if(selectedOption == "Popularité"){
-                    movieList = movieList.sortedBy { it -> it.popularity }
+                    movieList = movieList.sortedBy { it -> it.popularity }.reversed()
                     adapter.clear()
                     adapter.addAll(movieList)
                     adapter.notifyDataSetChanged()
@@ -82,5 +90,24 @@ class ResultsActivity : AppCompatActivity() {
         backBtn.setOnClickListener {
             finish()
         }
+    }
+}
+
+class MovieAdapter(context: Context, private val movies: List<Movie>) : ArrayAdapter<Movie>(context, 0, movies) {
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+        val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.movie_list_item, parent, false)
+
+        val movie = movies[position]
+        val imageView = view.findViewById<ImageView>(R.id.movieImage)
+        val titleView = view.findViewById<TextView>(R.id.movieTitle)
+
+        imageView.load(MovieDAO.IMAGE_PATH+movie.poster_path) {
+            crossfade(true)
+            transformations(RoundedCornersTransformation(15f))
+        }
+
+        titleView.text = "${movie.title} (${movie.release_date.split("-")[0]})"
+
+        return view
     }
 }
