@@ -4,10 +4,48 @@
 
 ## Tâches
 
-- [ ] Main activity => Thomas
-- [ ] Search activity => Pol
-- [ ] Result activity => Pol
-- [ ] Movie activity => Thomas
+- [x] Main activity => Thomas
+- [x] Search activity => Pol
+- [x] Result activity => Pol
+- [x] Movie activity => Thomas
+
+## Fonctionnalités :
+
+### Main Activity :
+- Consulter les catégorie de films suivant (utilisation de Fragments):
+    - Disponible en ce moment
+    - À venir
+    - Populaire
+    - Films ajoutés aux favoris
+- Accéder à la page de recherche
+
+### Search Activity :
+- Filtrer les films selon les critères suivants :
+    - Titre
+    - Genre
+    - Année de sortie
+    - Réalisateur
+- Input de genre et de réalisateur en auto-complete
+
+### Result Activity :
+- Consultation des films correspondant aux filtres
+- Possibilités de trier selon les critères suivants :
+    - Popularité
+    - Année (croissant et décroissant)
+- Pour chaque film :
+    - Affichage du poster
+    - Affichage du titre
+    - Affichage de l'année de sortie
+
+### Movie Activity :
+- Affichage des informations suivantes :
+    - Titre
+    - Poster
+    - Description
+    - Date de sortie
+    - Budget
+    - Durée du film
+- Ajouter/Supprimer le film des favoris (stockage persistant)
 
 <details><summary><h3>Cahier des charges</h3></summary>
 
@@ -21,7 +59,7 @@ Votre application devra :
 
 De plus, votre application pourra démontrer l'usage d'*aspects* du développement android non-abordés dans les tutoriels. Quelques exemples : 
 
-- tri des résultats ;
+- tri des résultats ; ✅
 - basculement portait/paysage ;
 - gestion des locales (EN, FR) ; ✅
 - utilisation de `Fragments` ; ✅
