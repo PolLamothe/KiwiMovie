@@ -30,7 +30,11 @@ data class MovieDetail(
     val video: Boolean,
     val vote_average: Float,
     val vote_count: Int
-)
+){
+    fun toMovie() : Movie{
+        return Movie(adult,backdrop_path, genres.map{it.id},id,original_language,original_title,overview,popularity,poster_path,release_date,title,video,vote_average.toDouble(),vote_count)
+    }
+}
 
 @Serializable
 data class BelongsToCollection(

@@ -1,5 +1,6 @@
 package dev.sae.mobile.kiwimovie.fragments
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -17,6 +18,9 @@ import dev.sae.mobile.kiwimovie.adapters.HomeRecyclerAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import android.content.SharedPreferences
+import kotlinx.serialization.json.Json
+
 
 class HomeRecyclerFragment(private val cat: String, private val dao: MovieDAO) : Fragment() {
 
@@ -29,18 +33,25 @@ class HomeRecyclerFragment(private val cat: String, private val dao: MovieDAO) :
         recyclerView.layoutManager =
             LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
+        val favoritePreferences = requireContext().getSharedPreferences("favoris", Context.MODE_PRIVATE)
+
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val res = if (cat == "now_playing") {
-                    withContext(Dispatchers.IO) { dao.findNowPlaying().await() }
+                    withContext(Dispatchers.IO) { dao.findNowPlaying().await() }.results
                 } else if (cat == "upcoming") {
-                    withContext(Dispatchers.IO) { dao.findUpcoming().await() }
-                } else {
-                    withContext(Dispatchers.IO) { dao.findPopular().await() }
+                    withContext(Dispatchers.IO) { dao.findUpcoming().await() }.results
+                } else if (cat == "popular"){
+                    withContext(Dispatchers.IO) { dao.findPopular().await() }.results
+                }else{
+                    var favorites = favoritePreferences.getString("favoris","[]")?.let { Json.decodeFromString<Set<Int>>(it) }!!
+                    favorites.map{
+                        withContext(Dispatchers.IO) { dao.findMovie(it).await() }.toMovie()
+                    }
                 }
 
                 if (isAdded) {
-                    recyclerView.adapter = HomeRecyclerAdapter(res.results) { movie ->
+                    recyclerView.adapter = HomeRecyclerAdapter(res) { movie ->
                         val intent = Intent(context, MovieActivity::class.java).apply {
                             putExtra(MovieActivity.MOVIE_ID, movie.id)
                         }
