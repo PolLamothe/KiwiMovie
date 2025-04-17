@@ -17,6 +17,7 @@ import io.ktor.http.headers
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.Json
+import java.util.Locale
 
 class MovieDAO private constructor() {
 
@@ -24,7 +25,14 @@ class MovieDAO private constructor() {
         append(HttpHeaders.Accept, "application/json")
     }
 
-    private val commonParameters = "api_key=${BuildConfig.API_KEY}&language=fr-FR&adult=false"
+    val locale = Locale.getDefault()
+
+    private val commonParameters = if (locale.language == "en") {
+        "api_key=${BuildConfig.API_KEY}&language=en-US&adult=false"
+    } else {
+        "api_key=${BuildConfig.API_KEY}&language=fr-FR&adult=false"
+    }
+
 
     fun findNowPlaying(): Deferred<ApiResponse> {
         return CoroutineScope(Dispatchers.IO).async {

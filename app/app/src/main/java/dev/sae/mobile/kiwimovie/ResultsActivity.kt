@@ -22,13 +22,20 @@ import coil.transform.RoundedCornersTransformation
 import dev.sae.mobile.kiwimovie.data.Movie
 import dev.sae.mobile.kiwimovie.data.MovieDAO
 import dev.sae.mobile.kiwimovie.data.Movies
+import java.util.Locale
 
 class ResultsActivity : AppCompatActivity() {
     private lateinit var listView : ListView
     private lateinit var backBtn: ImageButton
     private lateinit var sortSpinner : Spinner
 
-    private val sortOption = listOf<String> ("Popularité","Année decroissant","Année croissant")
+    val locale = Locale.getDefault()
+
+    private val sortOption = if (locale.language == "en") {
+        listOf<String> ("Popularity","Year descending","Year ascending ")
+    } else {
+        listOf<String> ("Popularité","Année decroissant","Année croissant")
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,17 +65,17 @@ class ResultsActivity : AppCompatActivity() {
         sortSpinner.setOnItemSelectedListener(object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
                 val selectedOption = sortOption[position]
-                if(selectedOption == "Année croissant"){
+                if(selectedOption == sortOption[2]){
                     movieList = movieList.sortedBy { it -> it.getYear() }
                     adapter.clear()
                     adapter.addAll(movieList)
                     adapter.notifyDataSetChanged()
-                }else if(selectedOption == "Année decroissant"){
+                }else if(selectedOption == sortOption[1]){
                     movieList = movieList.sortedBy { it -> it.getYear() }.reversed()
                     adapter.clear()
                     adapter.addAll(movieList)
                     adapter.notifyDataSetChanged()
-                }else if(selectedOption == "Popularité"){
+                }else if(selectedOption == sortOption[0]){
                     movieList = movieList.sortedBy { it -> it.popularity }.reversed()
                     adapter.clear()
                     adapter.addAll(movieList)

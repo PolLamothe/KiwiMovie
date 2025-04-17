@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="now_playing">Now playing</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="popular">Popular</string>
+    <string name="search_movie">Search a movie</string>
+    <string name="loading">Loading</string>
+    <string name="movie_poster_placeholder">Movie poster</string>
+    <string name="search_title">Search a movie</string>
+    <string name="title">Title</string>
+    <string name="date">Date</string>
+    <string name="real">Director</string>
+    <string name="genre">Genre</string>
+    <string name="back">Back</string>
+    <string name="search_result">Search results</string>
+    <string name="time">Duration</string>
+    <string name="budget">Budget</string>
+    <string name="favorite">Favorite</string>
+    <string name="filter">Filter by :</string>
+    <string name="country">Production country</string>
+</resources>

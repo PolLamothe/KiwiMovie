@@ -4,7 +4,7 @@
     <string name="upcoming">À venir</string>
     <string name="popular">Populaire</string>
     <string name="search_movie">Rechercher un film</string>
-    <string name="kiwi_movie">Kiwi Movie</string>
+    <string name="kiwi_movie" translatable="false">Kiwi Movie</string>
     <string name="loading">Chargement</string>
     <string name="movie_poster_placeholder">Affiche du film</string>
     <string name="search_title">Rechercher un film</string>
@@ -16,4 +16,7 @@
     <string name="search_result">Résultats de la recherche</string>
     <string name="time">Durée</string>
     <string name="budget">Budget</string>
+    <string name="favorite">Favoris</string>
+    <string name="filter">Trier par :</string>
+    <string name="country">Pays de production</string>
 </resources>

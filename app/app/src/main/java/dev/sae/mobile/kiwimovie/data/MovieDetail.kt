@@ -11,7 +11,7 @@ data class MovieDetail(
     val genres: List<GenreX>,
     val homepage: String,
     val id: Int,
-    val imdb_id: String,
+    val imdb_id: String? = null,
     val origin_country: List<String>,
     val original_language: String,
     val original_title: String,
@@ -56,7 +56,11 @@ data class ProductionCompany(
 data class ProductionCountry(
     val iso_3166_1: String,
     val name: String
-)
+){
+    override fun toString(): String {
+        return name
+    }
+}
 
 @Serializable
 data class SpokenLanguage(

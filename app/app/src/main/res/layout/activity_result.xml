@@ -35,10 +35,12 @@
     <ListView
         android:id="@+id/resultListView"
         android:layout_width="411dp"
-        android:layout_height="601dp"
+        android:layout_height="0dp"
         android:layout_marginTop="88dp"
-        app:layout_constraintTop_toBottomOf="@+id/resultTitle"
-        tools:layout_editor_absoluteX="0dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/resultTitle" />
 
     <Spinner
         android:id="@+id/spinner"
@@ -57,7 +59,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="32dp"
-        android:text="Trier par : "
+        android:text="@string/filter"
         app:layout_constraintBottom_toBottomOf="@+id/spinner"
         app:layout_constraintEnd_toStartOf="@+id/spinner"
         app:layout_constraintHorizontal_bias="1.0"

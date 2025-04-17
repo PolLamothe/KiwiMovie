@@ -1,10 +1,14 @@
 # dev.mobile.sae.souchet.lamothe
 
-**Kiwi Movie**
+Groupe : Thomas Souchet, Pol Lamothe
 
-## Installations :
+## Présentation
 
-Il vous faudra ajouter votre clée d'API dans le fichier `local.properties (dans Gradle Scripts) :
+Dans le cadre de la ressource R411, nous avons développé une application Android qui permet de rechercher des films avec l'API [TMDB](https://developer.themoviedb.org/reference/intro/getting-started).
+
+## Installation :
+
+Il vous faudra ajouter votre clée d'API dans le fichier `local.properties` (dans Gradle Scripts) :
 
 *Pour créer une clée d'API : https://developer.themoviedb.org/docs/getting-started*
 
@@ -12,7 +16,7 @@ Il vous faudra ajouter votre clée d'API dans le fichier `local.properties (dans
 API_KEY="VOTRE CLEE"
 ```
 
-Vous devrez également télécharger les dépendances avec gradle sync
+Vous devrez ensuite télécharger les dépendances avec *gradle sync* et build le projet.
 
 ## Fonctionnalités :
 
@@ -50,43 +54,33 @@ Vous devrez également télécharger les dépendances avec gradle sync
     - Date de sortie
     - Budget
     - Durée du film
+    - Genres
+    - Lieux de production (intent implicite vers Maps)
 - Ajouter/Supprimer le film des favoris (stockage persistant)
 
-<details><summary><h3>Cahier des charges</h3></summary>
-
-Votre application devra :
-
-- récupérer des données sur `https://www.themoviedb.org/` ;
-- proposer (à minima) 3 activités différentes (une page de recherche/paramétrage, une page d'affichage dans une `ListView`, une page "vue détaillée", ...) ;
-- utiliser des `ListView` *personnalisées* ;
-- comporter des classes de données (`Film`, ...) correspondant à la partie modèle de votre application, ainsi qu'une classe _DAO_ chargée de la sérialisation/desérialisation JSON ;
-- afficher des images téléchargées dynamiquement.
-
-De plus, votre application pourra démontrer l'usage d'*aspects* du développement android non-abordés dans les tutoriels. Quelques exemples : 
-
-- tri des résultats ; ✅
-- basculement portait/paysage ;
-- gestion des locales (EN, FR) ; ✅
-- utilisation de `Fragments` ; ✅
-- géolocalisation + cartes ;
-- persistance des données ; ✅
-- etc.
-
-</details>
-
-## Consignes rendu
-
-**Date de rendu vendredi 18 avril**
-
-- votre code sera récupéré via *votre* dépôt Git *uniquement* ;
-- vous indiquerez dans `README.md` toutes les indications nécessaires au déploiement et au fonctionnement de votre application ;
-- votre code sera re-compilé, puis déployé sur la machine de l'enseignant en charge de votre recette ;
-- assurez-vous également que votre code puisse également être compilé/déployé sur une machine de l'IUT.
+### Autres fonctionnalités
+- Gestion des locales (EN, FR) 
+- Persistance des données avec les favoris
 
 ## Ressources :
 
 + [Lien consignes SAE](https://gitlab.univ-nantes.fr/iut.info2.dev.mobile/dev.mobile.sae)
 + [TMDB API Reference](https://developer.themoviedb.org/reference/intro/getting-started)
 
+## Captures d'écran
 
-![logo](assets/minimalist.png)
+### Home 
+
+<img src="./assets/s-home.png" width="400"/>
+
+### Search 
+
+<img src="./assets/m-search.png" width="400"/>
+
+### Results 
+
+<img src="./assets/s-result.png" width="400"/>
+
+### Movie 
+
+<img src="./assets/s-movie.png" width="400"/>

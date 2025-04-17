@@ -23,7 +23,11 @@ data class Movie(
     val vote_count: Int
 ) : Parcelable{
     fun getYear() : Int{
-        return release_date.split("-")[0].toInt()
+        if (release_date.isNotBlank()) {
+            return release_date.split("-")[0].toInt()
+        } else {
+            return 0
+        }
     }
 
     override fun toString(): String {
