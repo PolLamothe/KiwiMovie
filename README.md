@@ -2,12 +2,17 @@
 
 **Kiwi Movie**
 
-## Tâches
+## Installations :
 
-- [x] Main activity => Thomas
-- [x] Search activity => Pol
-- [x] Result activity => Pol
-- [x] Movie activity => Thomas
+Il vous faudra ajouter votre clée d'API dans le fichier `local.properties (dans Gradle Scripts) :
+
+*Pour créer une clée d'API : https://developer.themoviedb.org/docs/getting-started*
+
+```
+API_KEY="VOTRE CLEE"
+```
+
+Vous devrez également télécharger les dépendances avec gradle sync
 
 ## Fonctionnalités :
 
