@@ -26,12 +26,3 @@ class GenresApadter(private val items: List<GenreX>) : RecyclerView.Adapter<Genr
 
     override fun getItemCount(): Int = items.size
 }
-
-class SpacingItemDecoration(private val space: Int) : RecyclerView.ItemDecoration() {
-    override fun getItemOffsets(
-        outRect: Rect, view: View,
-        parent: RecyclerView, state: RecyclerView.State
-    ) {
-        outRect.right = space
-    }
-}
