@@ -24,7 +24,6 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.transform.RoundedCornersTransformation
 import dev.sae.mobile.kiwimovie.adapters.GenresApadter
-import dev.sae.mobile.kiwimovie.adapters.SpacingItemDecoration
 import dev.sae.mobile.kiwimovie.data.Genre
 import dev.sae.mobile.kiwimovie.data.GenreX
 import dev.sae.mobile.kiwimovie.data.MovieDAO
@@ -99,7 +98,6 @@ class MovieActivity : AppCompatActivity() {
 
                 genresList.layoutManager = LinearLayoutManager(this@MovieActivity, LinearLayoutManager.HORIZONTAL, false)
                 genresList.adapter = GenresApadter(movie.genres)
-                genresList.addItemDecoration(SpacingItemDecoration(16))
                 countryList.adapter = ArrayAdapter<ProductionCountry>(this@MovieActivity,
                     R.layout.item_country,
                     R.id.countryName,
